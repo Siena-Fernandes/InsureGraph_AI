@@ -1,0 +1,9 @@
+claim_id,policy_id,customer_id,claim_type,event_date,notification_date,reported_condition,documents_received_summary,initial_workflow_status
+CLM-4001,POL-2001,CUST-1001,CRITICAL_ILLNESS,2024-07-01,2024-07-05,Specified-stage cancer,Specialist report and diagnostic report received,UNDER_REVIEW
+CLM-4002,POL-2002,CUST-1002,CRITICAL_ILLNESS,2023-10-15,2023-10-20,First heart attack,Hospital summary received; severity evidence pending,EVIDENCE_PENDING
+CLM-4003,POL-2003,CUST-1003,CRITICAL_ILLNESS,2024-08-10,2024-08-12,Stroke,Medical records received,UNDER_REVIEW
+CLM-4004,POL-2004,CUST-1004,CRITICAL_ILLNESS,2024-03-10,2024-03-15,End-stage kidney failure,Treatment records received,STATUS_REVIEW
+CLM-4005,POL-2005,CUST-1005,CRITICAL_ILLNESS,2025-03-01,2025-03-04,Specified-stage cancer,Diagnostic report received,UNDER_REVIEW
+CLM-4006,POL-2006,CUST-1006,CRITICAL_ILLNESS,2024-02-01,2024-02-08,Stroke,Specialist report incomplete,EVIDENCE_PENDING
+CLM-4007,POL-2007,CUST-1007,DEATH,2025-01-12,2025-01-15,Death claim,Death certificate and claim form received,UNDER_REVIEW
+CLM-4008,POL-2008,CUST-1008,CRITICAL_ILLNESS,2025-01-20,2025-01-22,End-stage kidney failure,Dialysis records received,UNDER_REVIEW

@@ -1,0 +1,9 @@
+customer_id,synthetic_display_name,age_at_issue,customer_since,city,data_type
+CUST-1001,Customer A,34,2024-01-15,Mumbai,Fictional
+CUST-1002,Customer B,46,2023-08-20,Pune,Fictional
+CUST-1003,Customer C,29,2024-06-01,Bengaluru,Fictional
+CUST-1004,Customer D,51,2022-11-10,Hyderabad,Fictional
+CUST-1005,Customer E,39,2025-02-05,Goa,Fictional
+CUST-1006,Customer F,42,2023-04-12,Chennai,Fictional
+CUST-1007,Customer G,31,2024-09-17,Delhi,Fictional
+CUST-1008,Customer H,55,2021-12-03,Kochi,Fictional

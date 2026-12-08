@@ -1,0 +1,9 @@
+file,field,description
+customers.csv,customer_id,"Synthetic unique customer key; use for joins, not names."
+policies.csv,policy_id,Synthetic policy key; links customer and rider.
+policies.csv,rider_id,Optional rider key; blank when rider not selected.
+riders.csv,rider_id,Synthetic rider key; links rider conditions and policy.
+claims.csv,claim_id,Synthetic claim key; links claim to policy and customer.
+claims.csv,event_date,Date of reported event/diagnosis for scenario testing.
+rag_evaluation_questions.csv,question_id,Gold evaluation question identifier.
+rag_evaluation_questions.csv,source_section,Expected document section(s) for evidence checking.

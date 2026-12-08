@@ -1,0 +1,8 @@
+question_id,question,expected_answer,source_document,source_section
+Q-001,What is the critical illness waiting period?,90 calendar days from the rider commencement date.,02_InsureGraph_Critical_Illness_Rider.pdf,Section 3
+Q-002,Does the base term policy alone include a critical illness lump sum?,"No. The optional rider must be selected, issued and active.",01_InsureGraph_Fictional_Base_Life_Policy.pdf;02_InsureGraph_Critical_Illness_Rider.pdf,Base Policy Section 1; Rider Section 1
+Q-003,What is the survival period after diagnosis?,30 calendar days under the fictional rider.,02_InsureGraph_Critical_Illness_Rider.pdf,Section 4
+Q-004,What should happen if a potential pre-existing condition is identified?,Flag it for human review; do not automatically reject the claim.,02_InsureGraph_Critical_Illness_Rider.pdf;03_InsureGraph_Claims_Review_Procedure.pdf,Rider Section 5; SOP Section 3
+Q-005,Can the AI make a final claim approval or rejection?,No. It may provide evidence-linked decision support; authorised humans make final decisions.,03_InsureGraph_Claims_Review_Procedure.pdf,Section 4
+Q-006,What if the policy has lapsed?,Verify status on the event date and check whether reinstatement occurred before the event.,01_InsureGraph_Fictional_Base_Life_Policy.pdf;03_InsureGraph_Claims_Review_Procedure.pdf,Base Policy Sections 4-5; SOP Section 2
+Q-007,How should conflicting policy documents be handled?,Show both clauses and escalate for human review; do not silently choose one.,02_InsureGraph_Critical_Illness_Rider.pdf;03_InsureGraph_Claims_Review_Procedure.pdf,Rider Section 7; SOP Section 3
