@@ -6,6 +6,8 @@
 
 import os
 from pathlib import Path
+import re
+import fitz
 from typing import TypedDict
 
 import streamlit as st
@@ -55,6 +57,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "datasets"
 
 CHROMA_DIR = BASE_DIR / "chroma_db"
+DOCUMENTS_DIR = BASE_DIR / "documents"
 
 
 # ==========================================
@@ -94,7 +97,9 @@ def load_embedding_model():
 # ==========================================
 
 @st.cache_resource
-def connect_chromadb():
+
+@st.cache_resource
+def connect_chromadb(_model):
 
     chroma_client = chromadb.PersistentClient(
         path=str(CHROMA_DIR)
@@ -106,22 +111,120 @@ def connect_chromadb():
         embedding_function=None
     )
 
-    return chroma_client, collection
+    # Build the database only if it is empty
+    if collection.count() == 0:
 
+        pdf_files = sorted(DOCUMENTS_DIR.glob("*.pdf"))
+
+        if not pdf_files:
+            raise FileNotFoundError(
+                "No PDF documents found in the documents folder."
+            )
+
+        pdf_documents = []
+
+        # Extract text from all PDF files
+        for pdf_path in pdf_files:
+
+            document = fitz.open(pdf_path)
+            full_text = ""
+
+            for page in document:
+                full_text += page.get_text() + "\n"
+
+            pdf_documents.append({
+                "filename": pdf_path.name,
+                "text": full_text
+            })
+
+            document.close()
+
+        # Split extracted text into numbered sections
+        chunks = []
+
+        for item in pdf_documents:
+
+            text = item["text"]
+
+            heading_pattern = r"(?m)^\s*\d+\.\s+.+$"
+            matches = list(re.finditer(heading_pattern, text))
+
+            for i, match in enumerate(matches):
+
+                start = match.start()
+
+                if i + 1 < len(matches):
+                    end = matches[i + 1].start()
+                else:
+                    end = len(text)
+
+                section_text = text[start:end].strip()
+                heading = match.group().strip()
+
+                if section_text:
+                    chunks.append({
+                        "document_name": item["filename"],
+                        "section_heading": heading,
+                        "chunk_text": section_text
+                    })
+
+        if not chunks:
+            raise ValueError(
+                "No document chunks were extracted from the PDFs."
+            )
+
+        # Generate embeddings
+        documents = [
+            chunk["chunk_text"] for chunk in chunks
+        ]
+
+        embeddings = _model.encode(documents)
+
+        embedding_vectors = embeddings.astype("float32").tolist()
+
+        # Create IDs and metadata
+        chunk_ids = [
+            f"chunk_{i}" for i in range(len(chunks))
+        ]
+
+        metadatas = [
+            {
+                "document_name": chunk["document_name"],
+                "section_heading": chunk["section_heading"]
+            }
+            for chunk in chunks
+        ]
+
+        # Store chunks in ChromaDB
+        collection.upsert(
+            ids=chunk_ids,
+            embeddings=embedding_vectors,
+            documents=documents,
+            metadatas=metadatas
+        )
+
+    return chroma_client, collection
 
 # ==========================================
 # 6. CONNECT GEMINI
 # ==========================================
 
 @st.cache_resource
+
 def connect_gemini():
 
-    if not os.getenv("GEMINI_API_KEY"):
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        api_key = os.getenv("GEMINI_API_KEY")
+
+    if not api_key:
         raise ValueError(
-            "GEMINI_API_KEY environment variable not found."
+            "GEMINI_API_KEY not found. Please configure it in Streamlit Secrets."
         )
 
     client = genai.Client(
+        api_key=api_key,
         http_options=types.HttpOptions(
             timeout=30_000,
             retry_options=types.HttpRetryOptions(
@@ -131,6 +234,7 @@ def connect_gemini():
     )
 
     return client
+
 
 
 # ==========================================
@@ -592,7 +696,7 @@ try:
 
     model = load_embedding_model()
 
-    chroma_client, collection = connect_chromadb()
+    chroma_client, collection = connect_chromadb(model)
 
     insurance_graph = build_knowledge_graph(
         customers,
